@@ -1,0 +1,13 @@
+import cv2
+import os
+
+# تحديد مسار الفيديو (بما أن الكود والفيديو في نفس المجلد)
+video_name = "traffic_videoA.mp4"
+video_path = os.path.join(os.path.dirname(__file__), video_name)
+
+# التأكد من وجود الملف قبل التشغيل لتجنب الأخطاء
+if not os.path.exists(video_path):
+    print(f"❌ خطأ: لم يتم العثور على ملف {video_name} في مجلد ai")
+else:
+    cap = cv2.VideoCapture(video_path)
+    print(f"✅ تم العثور على الفيديو، يبدأ الرصد الآن...")
